@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ConnectionMixin {
     // note: can run on different threads
     @Inject(method = {
-            "initiateServerboundPlayConnection(Ljava/lang/String;ILnet/minecraft/network/protocol/login/ClientLoginPacketListener;)V",
-            "initiateServerboundPlayConnection(Ljava/lang/String;ILnet/minecraft/network/ProtocolInfo;Lnet/minecraft/network/ProtocolInfo;Lnet/minecraft/network/ClientboundPacketListener;Z)V"
+            "initiateServerboundPlayConnection(Lnet/minecraft/network/ServerConnectionDetails;Lnet/minecraft/network/protocol/login/ClientLoginPacketListener;)V",
+            "initiateServerboundPlayConnection(Lnet/minecraft/network/ServerConnectionDetails;Lnet/minecraft/network/ProtocolInfo;Lnet/minecraft/network/ProtocolInfo;Lnet/minecraft/network/ClientboundPacketListener;Z)V"
     }, at = @At("HEAD"))
     public void chatheads$resetServerKnowledge(CallbackInfo ci) {
         // reset every time we build a connection, be it singleplayer or multiplayer

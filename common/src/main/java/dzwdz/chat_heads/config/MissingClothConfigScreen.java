@@ -50,8 +50,8 @@ public class MissingClothConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, a);
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		super.extractRenderState(guiGraphics);
 		guiGraphics.centeredText(font, title, width / 2, 80, -1);
 		guiGraphics.centeredText(font, message, width / 2, 100, -1);
 	}

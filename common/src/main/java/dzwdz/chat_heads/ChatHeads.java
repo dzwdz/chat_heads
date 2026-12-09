@@ -9,12 +9,12 @@ import dzwdz.chat_heads.mixininterface.HeadRenderable;
 import dzwdz.chat_heads.mixininterface.Ownable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ChatComponent.ChatGraphicsAccess;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.multiplayer.chat.GuiMessage;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
@@ -523,10 +523,10 @@ public class ChatHeads {
 
         if (showHat && !threeDee && blendedHeadTextures.contains(skinLocation)) {
             if (drawShadow)
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, getBlendedHeadLocation(skinLocation), x + 1, y, 0, yOffset, 8, 8, 8, yDirection * 8, 8, 8, shadowColor);
+                guiGraphics.blit(GuiPipeline.TEXTURED, getBlendedHeadLocation(skinLocation), x + 1, y, 0, yOffset, 8, 8, 8, yDirection * 8, 8, 8, shadowColor);
 
             // draw head in one draw call, fixing transparency issues of the "vanilla" path below
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, getBlendedHeadLocation(skinLocation), x, y + shadowOffset, 0, yOffset, 8, 8, 8, yDirection * 8, 8, 8, color);
+            guiGraphics.blit(GuiPipeline.TEXTURED, getBlendedHeadLocation(skinLocation), x, y + shadowOffset, 0, yOffset, 8, 8, 8, yDirection * 8, 8, 8, color);
         } else {
             var pose = guiGraphics.pose();
             BiConsumer<Integer, Integer> pushAndScale = (x0, y0) -> {
@@ -535,18 +535,18 @@ public class ChatHeads {
             };
 
             if (drawShadow) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, skinLocation, x + 1, y,  8.0f, 8 + yOffset, 8, 8, 8, yDirection * 8, 64, 64, shadowColor);
+                guiGraphics.blit(GuiPipeline.TEXTURED, skinLocation, x + 1, y,  8.0f, 8 + yOffset, 8, 8, 8, yDirection * 8, 64, 64, shadowColor);
                 if (showHat) {
                     if (threeDee) pushAndScale.accept(x + 1, y);
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, skinLocation, x + 1, y, 40.0f, 8 + yOffset, 8, 8, 8, yDirection * 8, 64, 64, shadowColor);
+                    guiGraphics.blit(GuiPipeline.TEXTURED, skinLocation, x + 1, y, 40.0f, 8 + yOffset, 8, 8, 8, yDirection * 8, 64, 64, shadowColor);
                     if (threeDee) pose.popMatrix();
                 }
             }
 
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, skinLocation, x, y + shadowOffset,  8.0f, 8 + yOffset, 8, 8, 8, yDirection * 8, 64, 64, color);
+            guiGraphics.blit(GuiPipeline.TEXTURED, skinLocation, x, y + shadowOffset,  8.0f, 8 + yOffset, 8, 8, 8, yDirection * 8, 64, 64, color);
             if (showHat) {
                 if (threeDee) pushAndScale.accept(x, y + shadowOffset);
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, skinLocation, x, y + shadowOffset, 40.0f, 8 + yOffset, 8, 8, 8, yDirection * 8, 64, 64, color);
+                guiGraphics.blit(GuiPipeline.TEXTURED, skinLocation, x, y + shadowOffset, 40.0f, 8 + yOffset, 8, 8, 8, yDirection * 8, 64, 64, color);
                 if (threeDee) pose.popMatrix();
             }
         }
