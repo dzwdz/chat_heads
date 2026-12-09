@@ -1,3 +1,7 @@
+## 1.3.4
+
+ - port to 26.4
+
 ## 1.3.3
 
  - [1.21.9+] fix scrollbar position in "Before Line" mode
