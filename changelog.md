@@ -1,3 +1,7 @@
+## 1.3.5
+
+ - fix Fabric version range (allow to 26.4.1 and later)
+
 ## 1.3.4
 
  - port to 26.4
