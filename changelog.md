@@ -1,3 +1,9 @@
+## 0.15.9
+
+backport from 1.3.7:
+
+ - "Auto-detect Name Aliases" now checks against all profile names of online players (meaning less false positives)
+
 ## 0.15.8
 
 backport from 1.3.6:
