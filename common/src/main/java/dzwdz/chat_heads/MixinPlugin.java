@@ -11,7 +11,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.endsWith("ClothConfigScreenMixin") || mixinClassName.endsWith("AbstractConfigScreenQuitSaveConsumerMixin")) {
-            return Compat.isModLoaded("cloth-config");
+            return Compat.isModLoaded("cloth-config") || Compat.isModLoaded("cloth_config");
         }
 
         if (mixinClassName.endsWith("EmojifulMixin")) {
