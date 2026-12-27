@@ -1,3 +1,14 @@
+## 0.15.8
+
+backport from 1.3.6:
+
+ - fix "Auto-detect Name Aliases" not being turn-off-able
+  - [Forge] fix 3Dness preview not being rendered at all
+
+## 0.15.7
+
+ - [1.20.1, 1.21.1] compatibility with TalkArea (fix offset head position)
+
 ## 0.15.6
 
  - update Ukranian (uk_ua) translations, thanks to Ch1sho!
