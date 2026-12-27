@@ -1,7 +1,15 @@
+## 0.15.8
+
+backport from 1.3.6:
+
+ - fix "Auto-detect Name Aliases" not being turn-off-able
+ - [NeoForge] use `iconFile`/`bannerFile` (make mod icon visible in mod list - in case they ever backport this)
+ - [NeoForge] fix 3Dness preview not being rendered at all
+
 ## 0.15.7
 
- - compatibility with TalkArea (fix offset head position)
- 
+ - [1.20.1, 1.21.1] compatibility with TalkArea (fix offset head position)
+
 ## 0.15.6
 
  - update Ukranian (uk_ua) translations, thanks to Ch1sho!
