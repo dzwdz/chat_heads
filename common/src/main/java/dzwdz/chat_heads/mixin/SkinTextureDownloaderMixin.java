@@ -2,10 +2,6 @@ package dzwdz.chat_heads.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.renderpearl.api.GpuFormat;
-import com.mojang.renderpearl.api.textures.FilterMode;
-import com.mojang.renderpearl.api.textures.GpuTexture;
 import dzwdz.chat_heads.ChatHeads;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.ExternalTextureProvider;
@@ -32,27 +28,12 @@ public abstract class SkinTextureDownloaderMixin {
             var textureLocation = textureId.texturePath();
 
             if (textureLocation.getPath().startsWith("skins/")) {
-                var textureManager = Minecraft.getInstance().getTextureManager();
-                var blendedHeadLocation = getBlendedHeadLocation(textureLocation);
-
-                // release old texture
-                if (ChatHeads.blendedHeadTextures.contains(textureLocation)) {
-                    textureManager.release(blendedHeadLocation);
+                try (var blendedHead = extractBlendedHead(image)) {
+                    // register and upload texture
+                    var textureResources = TextureResources.from2dImage(() -> "Chat Head of " + textureLocation.getPath(), blendedHead);
+                    Minecraft.getInstance().getTextureManager().registerProvider(getBlendedHeadLocation(textureLocation), new ExternalTextureProvider(textureResources));
+                    ChatHeads.blendedHeadTextures.add(textureLocation);
                 }
-
-                var blendedHead = extractBlendedHead(image);
-
-                // create texture (logic follows MapTextureManager)
-                var device = RenderSystem.getDevice();
-                var texture = device.createTexture(() -> "Chat Head of " + textureLocation.getPath(),GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_COPY_DST, GpuFormat.RGBA8_UNORM, blendedHead.getWidth(), blendedHead.getHeight(), 1, 1);
-                var sampler = RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST);
-                var textureResources = new TextureResources(texture, device.createTextureView(texture), sampler);
-
-                // register and upload texture
-                textureManager.registerProvider(blendedHeadLocation, new ExternalTextureProvider(textureResources));
-                blendedHead.writeToGpuTexture(device.createCommandEncoder(), textureResources.texture());
-
-                ChatHeads.blendedHeadTextures.add(textureLocation);
             }
 
             return supplier.get();
