@@ -13,7 +13,8 @@ description = '''
 See who are you chatting with!
 This mod adds player heads next to their chat messages.
 '''
-logoFile = "icon.png"
+iconFile = "icon.png"
+bannerFile = "icon.png"
 displayTest = "IGNORE_ALL_VERSION"
 
 [[dependencies.chat_heads]]
