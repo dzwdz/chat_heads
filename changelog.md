@@ -1,3 +1,18 @@
+## 1.3.6
+
+ - fix "Auto-detect Name Aliases" not being turn-off-able
+ - [26.4] fix potential memory leak with blended head textures
+ - [NeoForge] use `iconFile`/`bannerFile` (make mod icon visible in mod list)
+ - [NeoForge] fix 3Dness preview not being padded
+
+## 1.3.5
+
+ - fix Fabric version range (allow to 26.4.1 and later)
+
+## 1.3.4
+
+ - port to 26.4
+
 ## 1.3.3
 
  - [1.21.9+] fix scrollbar position in "Before Line" mode
