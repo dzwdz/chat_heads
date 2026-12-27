@@ -137,6 +137,17 @@ public class ChatHeads {
         if (profileName.contains(" "))
             return;
 
+        var connection = Minecraft.getInstance().getConnection();
+        if (connection == null)
+            return;
+
+        var playerInfoCache = new PlayerInfoCache(connection);
+        playerInfoCache.collectProfileNames();
+
+        // check whether we actually have a profile name (/realname only works for online players)
+        if (playerInfoCache.get(profileName) == null)
+            return;
+
         ChatHeads.CONFIG.addNameAlias(nickname, profileName);
     }
 
