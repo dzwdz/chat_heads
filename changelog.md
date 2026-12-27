@@ -1,3 +1,7 @@
+## 1.3.7
+
+ - "Auto-detect Name Aliases" now checks against all profile names of online players (meaning less false positives)
+
 ## 1.3.6
 
  - fix "Auto-detect Name Aliases" not being turn-off-able
