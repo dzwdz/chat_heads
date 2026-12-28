@@ -251,10 +251,22 @@ public class ComponentProcessor {
     public static <T> T processTranslatableArguments(Component translatable, TranslatableContents contents, Function<ArrayList<Component>, @Nullable T> processSplitArg, Consumer<Component> processedCallback) {
         Object[] args = contents.getArgs();
 
-        // (A3c) for the default "<%s> %s" template, only check the first argument
-        int argsLength = Objects.equals(contents.getKey(), "chat.type.text") ? 1 : args.length;
+        int argsStart, argsEnd;
 
-        for (int i = 0; i < argsLength; i++) {
+        if (Objects.equals(contents.getKey(), "chat.type.text")) {
+            // (A3c) for the default "<%s> %s" template, only check the first argument
+            argsStart = argsEnd = 0;
+        } else if (Objects.equals(contents.getKey(), "%2$s")) {
+            // Beautified Chat [Server] adds its own chat type (like chat_type/chat.json) which does have a sender
+            // argument which is not rendered. We need to skip it to add the head to the actual message.
+            // TODO technically this is a more general issue where arguments might not be processed in the right order
+            argsStart = argsEnd = 1;
+        } else {
+            argsStart = 0;
+            argsEnd = args.length - 1;
+        }
+
+        for (int i = argsStart; i <= argsEnd; i++) {
             if (args[i] instanceof String text) {
                 args[i] = Component.literal(text);
             }

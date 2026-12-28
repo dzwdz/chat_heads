@@ -1,3 +1,7 @@
+## 1.3.8
+
+ - compatibility with Beautified Chat [Server]
+
 ## 1.3.7
 
  - "Auto-detect Name Aliases" now checks against all profile names of online players (meaning less false positives)
